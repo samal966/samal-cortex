@@ -13,7 +13,7 @@ internal fun EtaAppearance.save(prefs: SharedPreferences) {
         .putString("eta_palette", palette.name.lowercase())
         .putString("eta_accent", accent.name.lowercase())
         .putBoolean("eta_black", pureBlack)
-        .putInt("eta_version", 1).apply()
+        .putInt("eta_version", 2).apply()
 }
 
 @Composable

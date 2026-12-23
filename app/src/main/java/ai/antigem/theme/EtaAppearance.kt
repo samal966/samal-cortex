@@ -30,30 +30,33 @@ internal enum class Palette(val style: ThemePaletteStyle) {
 
 internal enum class Accent(val seed: Color?) {
     SYSTEM(null), BLUE(Color(0xFF4285F4)), PURPLE(Color(0xFF7C4DFF)), PINK(Color(0xFFE91E63)),
-    RED(Color(0xFFEA4335)), ORANGE(Color(0xFFFF5722)), YELLOW(Color(0xFFFBBC04)),
+    RED(Color(0xFFEA4335)), ORANGE(Color(0xFFFF5722)), YELLOW(Color(0xFFE4A235)),
     GREEN(Color(0xFF34A853)), TEAL(Color(0xFF00BCD4))
 }
 
 // Mode remains in AuthPreferences so a restored DataStore and all existing windows share one writer.
 internal data class EtaAppearance(
-    val monet: Boolean = false,
+    val monet: Boolean = true,
     val palette: Palette = Palette.TONAL_SPOT,
-    val accent: Accent = Accent.SYSTEM,
+    val accent: Accent = Accent.YELLOW,
     val pureBlack: Boolean = false
 ) {
     companion object {
         fun restore(values: Map<String, *>, save: (EtaAppearance) -> Unit): EtaAppearance {
             val selection = read(values)
-            if ((values["eta_version"] as? Int ?: 0) < 1) save(selection)
+            if ((values["eta_version"] as? Int ?: 0) < 2) save(selection)
             return selection
         }
 
-        fun read(values: Map<String, *>): EtaAppearance = EtaAppearance(
-            monet = values["eta_monet"] == true,
-            palette = Palette.entries.firstOrNull { it.name.lowercase() == values["eta_palette"] } ?: Palette.TONAL_SPOT,
-            accent = Accent.entries.firstOrNull { it.name.lowercase() == values["eta_accent"] } ?: Accent.SYSTEM,
-            pureBlack = values["eta_black"] == true
-        )
+        fun read(values: Map<String, *>): EtaAppearance {
+            val hasVer = (values["eta_version"] as? Int ?: 0) >= 2
+            return EtaAppearance(
+                monet = if (hasVer) values["eta_monet"] == true else true,
+                palette = Palette.entries.firstOrNull { it.name.lowercase() == values["eta_palette"] } ?: Palette.TONAL_SPOT,
+                accent = Accent.entries.firstOrNull { it.name.lowercase() == values["eta_accent"] } ?: Accent.YELLOW,
+                pureBlack = values["eta_black"] == true
+            )
+        }
     }
 }
 
@@ -103,9 +106,28 @@ internal fun buildBaseScheme(
     val name = remember(languageVersion, appearance, dark) { appearance.summary(dark) }
     // Controller results precede the mutable copy held by MiuixTheme.
     return remember(raw, dark, appearance, name) {
-        val colors = if (dark && appearance.monet && appearance.pureBlack) {
-            raw.copy(background = Color.Black, surface = Color.Black)
-        } else raw
+        val colors = when {
+            dark && appearance.monet && appearance.pureBlack ->
+                raw.copy(background = Color.Black, surface = Color.Black)
+            dark && appearance.monet && appearance.accent == Accent.YELLOW ->
+                raw.copy(
+                    primary = Color(0xFFE4A235),
+                    onPrimary = Color(0xFF160F0B),
+                    primaryContainer = Color(0xFF3A2518),
+                    onPrimaryContainer = Color(0xFFF5CB76),
+                    background = Color(0xFF110C09),
+                    onBackground = Color(0xFFF6ECD9),
+                    surface = Color(0xFF1B130E),
+                    onSurface = Color(0xFFF6ECD9),
+                    surfaceVariant = Color(0xFF261B13),
+                    surfaceContainer = Color(0xFF1E150F),
+                    surfaceContainerHigh = Color(0xFF2B1A10),
+                    surfaceContainerHighest = Color(0xFF3A2518),
+                    outline = Color(0xFF6B4828),
+                    dividerLine = Color(0x28F6ECD9)
+                )
+            else -> raw
+        }
         EtaScheme(colors, dark, name)
     }
 }

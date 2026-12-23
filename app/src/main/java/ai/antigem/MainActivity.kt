@@ -156,6 +156,8 @@ class MainActivity : ComponentActivity() {
         // the Network Interceptor's on/off switch (its page, MCP presets and switcher item follow it)
         ai.antigem.data.netcap.NetcapFeature.init(this)
         ai.antigem.data.remote.AndroidLocalBridgeServer.instance.start(this)
+        ai.antigem.samal.SamalBuddyMcpServer.start(this)
+        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) { ai.antigem.samal.SamalUnrestrictedHub.syncSkills(applicationContext) }
         ai.antigem.data.jarvis.JarvisController.attach(application, chatViewModel)
         ai.antigem.data.teams.TeamCore.attach(application, chatViewModel)
         // Jarvis over other apps (Settings → Jarvis → Screen & look → Float over other apps)
@@ -1134,6 +1136,9 @@ class MainActivity : ComponentActivity() {
 
                                 // Jarvis: voice orb (only when Jarvis is turned on in Settings)
                                 ai.antigem.ui.jarvis.JarvisOverlay()
+
+                                // SAMAL Cortex Hub: Unrestricted GitHub Codespaces Models + Buddy Phone Control + Auto-Skills + Game Forge
+                                ai.antigem.samal.SamalHubOverlayHost()
 
                                 // questions only the user may answer (Jarvis' looser approval modes, the AI reply language…)
                                 ai.antigem.ui.components.UserConfirmHost()

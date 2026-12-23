@@ -768,6 +768,33 @@
                 <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
             </intent-filter>
         </receiver>
+        <!-- SAMAL Cortex + Buddy Merged Services -->
+        <service
+            android:name="ai.antigem.samal.SamalBubbleService"
+            android:exported="false" />
+
+        <service
+            android:name="ai.antigem.samal.SamalAccessibilityService"
+            android:label="SAMAL Cortex Buddy Control"
+            android:exported="false"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/samal_accessibility_config" />
+        </service>
+
+        <service
+            android:name="ai.antigem.samal.SamalNotificationListener"
+            android:label="SAMAL Cortex Notification Rules"
+            android:exported="false"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
     </application>
 
 </manifest>
