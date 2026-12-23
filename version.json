@@ -1,6 +1,6 @@
 {
-  "version_code": 180,
-  "version_name": "3.1.0",
+  "version_code": 181,
+  "version_name": "3.1.1",
   "min_supported_version_code": 2,
   "changelog": [
     "SAMAL Cortex Edition built on AntiGem v3 + Buddy merged engine",
