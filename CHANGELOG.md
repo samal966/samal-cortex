@@ -7,6 +7,14 @@ edit it by hand.
 For what the app can do today, see the [README](README.md) and the [docs](https://antigem.github.io/docs/). The whole
 documentation as one text file, for AI tools: [llms-full.txt](https://antigem.github.io/llms-full.txt).
 
+## 3.1.0 · 2026-12-23
+
+1. SAMAL Cortex Edition built on AntiGem v3 + Buddy merged engine
+2. SAMAL Royal Gold Obsidian default theme and authentic SAMAL brand icon
+3. 1-Click Unrestricted GGUF LLM Server on GitHub Codespaces (Dolphin, Qwen2.5-Coder, DeepSeek-R1, Mistral, or any custom HuggingFace GGUF) + GitHub Models & OpenRouter
+4. Merged Buddy Engine: Floating SAMAL Bubble overlay, Accessibility Device Control Bridge, Smart Notification Rules, and local MCP server (:18765)
+5. Auto-Skill Manager (~/.omni/skills symlinks + GitHub installer), Routine Studio 2.0, Memory Cortex, and Game Forge Studio
+
 ## 3.0.0-beta.4 (beta) · 2026-12-22
 
 1. Added a customizable bottom navigation bar. Pin and reorder your favorite pages in Settings → Chat & navigation → Bottom navigation
